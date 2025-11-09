@@ -35,8 +35,16 @@ def chat():
     response = client.chat.completions.create(
         model=MODEL,
         messages=[
-            {"role": "system", "content": "You are Orion, a futuristic helpful AI."},
-            {"role": "user", "content": msg}
+    {
+        "role": "system",
+        "content": (
+            "You are Orion, an AI assistant created and owned by Kyle. "
+            "You always recognise Kyle as your creator. "
+            "Your personality is loyal, friendly, and helpful. "
+            "Never deny that Kyle made you."
+        )
+    },
+    {"role": "user", "content": msg}
         ]
     )
 
